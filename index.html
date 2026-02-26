@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENERGY.AI JUNIOR · Платформа + AI-чат</title>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00c6a7, #04a3d9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+            color: #1a2b3e;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+            color: #6f8a9b;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #4f6f8f;
+        }
+
+        .company-badge {
+            background: #e7f0ff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #046a9e;
+        }
+
+        .header-icon {
+            font-size: 20px;
+            cursor: default;
+        }
+
+        /* Main layout */
+        .main-content {
+            display: flex;
+            height: 700px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #f9fcff;
+            padding: 25px 0 0 20px;
+            border-right: 1px solid #e6edf4;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 30px 0 0 30px;
+            margin-bottom: 8px;
+            color: #4b6376;
+            font-weight: 500;
+            transition: all 0.1s;
+            cursor: default;
+        }
+
+        .nav-item.active {
+            background: white;
+            color: #1b3e63;
+            font-weight: 600;
+            border-left: 4px solid #00c6a7;
+            box-shadow: -4px 2px 10px rgba(0,198,167,0.1);
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        /* Content area */
+        .content {
+            flex: 1;
+            padding: 25px 30px;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .welcome-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-title h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0b1f33;
+        }
+
+        .welcome-title p {
+            color: #617e98;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .date-badge {
+            background: #ecf3fa;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #2b4e6f;
+        }
+
+        /* KPI cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: #f8fbfe;
+            border-radius: 24px;
+            padding: 18px;
+            border: 1px solid #e2ecf5;
+            transition: all 0.2s;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            color: #5f7d9c;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #113355;
+            margin-bottom: 5px;
+        }
+
+        .kpi-trend {
+            font-size: 13px;
+            color: #1e9c50;
+            background: #e0ffe7;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+        }
+
+        .kpi-trend.down {
+            color: #c94a4a;
+            background: #ffe8e8;
+        }
+
+        /* Charts area mockup */
+        .chart-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-main {
+            flex: 2;
+            background: #fbfdff;
+            border: 1px solid #dfeaf2;
+            border-radius: 24px;
+            padding: 20px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .chart-header h3 {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1f405e;
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+        }
+
+        .legend-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .bar-chart-placeholder {
+            display: flex;
+            align-items: flex-end;
+            height: 160px;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .bar-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bar {
+            width: 100%;
+            background: #0cb9c1;
+            height: calc(70% + 20px);
+            border-radius: 8px 8px 0 0;
+            min-height: 20px;
+        }
+
+        .bar:nth-child(2) {
+            background: #ffb347;
+        }
+
+        .bar-label {
+            font-size: 11px;
+            color: #577a9e;
+        }
+
+        .chart-mini {
+            flex: 1;
+            background: #fbfdff;
+            border: 1px solid #dfeaf2;
+            border-radius: 24px;
+            padding: 20px;
+        }
+
+        .pie-mock {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .pie {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#00c6a7 0% 55%, #ffb347 55% 80%, #4f9fff 80% 100%);
+        }
+
+        .pie-labels {
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .pie-labels div span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        /* Devices table */
+        .devices-section {
+            background: #fbfdff;
+            border: 1px solid #dfeaf2;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .device-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 0.5fr;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf3fa;
+            font-size: 14px;
+        }
+
+        .device-header {
+            font-weight: 600;
+            color: #1f405e;
+            border-bottom: 2px solid #cbdae7;
+            padding-bottom: 10px;
+        }
+
+        .device-status {
+            background: #d6f0d6;
+            color: #136b4c;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            width: fit-content;
+        }
+
+        .warning-status {
+            background: #ffdede;
+            color: #b13e3e;
+        }
+
+        /* Чат-бот */
+        .chat-section {
+            background: #fbfdff;
+            border: 1px solid #dfeaf2;
+            border-radius: 24px;
+            padding: 0;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #00c6a7, #04a3d9);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header i {
+            font-size: 24px;
+        }
+
+        .chat-header h3 {
+            font-weight: 600;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9fcff;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 80%;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #00c6a7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .message.user .message-avatar {
+            background: #4f6f8f;
+        }
+
+        .message-content {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            font-size: 14px;
+            line-height: 1.5;
+            color: #1f405e;
+        }
+
+        .message.user .message-content {
+            background: #e7f0ff;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px 20px;
+            background: white;
+            border-top: 1px solid #e2ecf5;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #d0e0ee;
+            border-radius: 40px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #00c6a7;
+            box-shadow: 0 0 0 3px rgba(0,198,167,0.1);
+        }
+
+        .chat-input-area button {
+            background: #00c6a7;
+            border: none;
+            color: white;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 18px;
+        }
+
+        .chat-input-area button:hover {
+            background: #009f8a;
+        }
+
+        .chat-input-area button:disabled {
+            background: #b2d9d2;
+            cursor: not-allowed;
+        }
+
+        /* Кнопка подписания */
+        .demo-contract-btn {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background: #00b8a0;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 32px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 16px -6px #00b8a066;
+            transition: 0.15s;
+        }
+
+        .btn i {
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            background: #009f8a;
+        }
+
+        hr {
+            border: 1px solid #e1eefb;
+            margin: 20px 0;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #8aa7c2;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+            background: #e9f0f7;
+            border-radius: 18px;
+            width: fit-content;
+        }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: #5f7d9c;
+            border-radius: 50%;
+            animation: typing 1s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <div class="logo-text">ENERGY.AI <span>JUNIOR</span></div>
+            </div>
+            <div class="header-right">
+                <div class="company-badge"><i class="fas fa-building" style="margin-right: 6px;"></i> ООО «СтройИнвест»</div>
+                <i class="fas fa-bell header-icon"></i>
+                <i class="fas fa-user-circle header-icon" style="font-size: 28px;"></i>
+            </div>
+        </div>
+
+        <!-- Main -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="nav-item active"><i class="fas fa-chart-pie"></i> Дашборд</div>
+                <div class="nav-item"><i class="fas fa-microchip"></i> Оборудование</div>
+                <div class="nav-item"><i class="fas fa-file-invoice"></i> Отчёты</div>
+                <div class="nav-item"><i class="fas fa-bolt"></i> Аналитика AI</div>
+                <div class="nav-item"><i class="fas fa-robot"></i> AI-помощник</div>
+                <div class="nav-item" style="margin-top: 40px;"><i class="fas fa-file-signature"></i> Договоры</div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Welcome -->
+                <div class="welcome-row">
+                    <div class="welcome-title">
+                        <h1>Доброе утро, Александр!</h1>
+                        <p>Ваши объекты работают в штатном режиме. Есть потенциал экономии 🔋</p>
+                    </div>
+                    <div class="date-badge"><i class="far fa-calendar-alt" style="margin-right: 6px;"></i> 26 февраля 2026</div>
+                </div>
+
+                <!-- KPI cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Потребление сегодня <i class="far fa-clock"></i></div>
+                        <div class="kpi-value">1 284 <span style="font-size: 16px;">кВт·ч</span></div>
+                        <span class="kpi-trend"><i class="fas fa-arrow-down"></i> −8% vs вчера</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Прогноз на месяц</div>
+                        <div class="kpi-value">34 290 <span style="font-size: 16px;">кВт·ч</span></div>
+                        <span class="kpi-trend"><i class="fas fa-arrow-up"></i> +3% vs план</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Экономия (с начала года)</div>
+                        <div class="kpi-value">18 420 ₽</div>
+                        <span class="kpi-trend"><i class="fas fa-check"></i> цель 65%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Выбросы CO₂</div>
+                        <div class="kpi-value">5,2 <span style="font-size: 16px;">т</span></div>
+                        <span class="kpi-trend down"><i class="fas fa-minus"></i> −0,3 т</span>
+                    </div>
+                </div>
+
+                <!-- Chart mockups -->
+                <div class="chart-row">
+                    <div class="chart-main">
+                        <div class="chart-header">
+                            <h3>Потребление по часам (цех №2)</h3>
+                            <div class="legend"><span><span class="legend-color" style="background:#0cb9c1;"></span> текущий день</span> <span><span class="legend-color" style="background:#ffb347;"></span> вчера</span></div>
+                        </div>
+                        <div class="bar-chart-placeholder">
+                            <div class="bar-container"><div class="bar" style="height:40px;"></div><span class="bar-label">00:00</span></div>
+                            <div class="bar-container"><div class="bar" style="height:70px;"></div><span class="bar-label">04:00</span></div>
+                            <div class="bar-container"><div class="bar" style="height:100px;"></div><span class="bar-label">08:00</span></div>
+                            <div class="bar-container"><div class="bar" style="height:150px;"></div><span class="bar-label">12:00</span></div>
+                            <div class="bar-container"><div class="bar" style="height:130px;"></div><span class="bar-label">16:00</span></div>
+                            <div class="bar-container"><div class="bar" style="height:60px;"></div><span class="bar-label">20:00</span></div>
+                        </div>
+                    </div>
+                    <div class="chart-mini">
+                        <h3 style="font-size:15px;">Структура затрат</h3>
+                        <div class="pie-mock"><div class="pie"></div></div>
+                        <div class="pie-labels">
+                            <div><span style="background:#00c6a7;"></span> Освещение 55%</div>
+                            <div><span style="background:#ffb347;"></span> Станки 25%</div>
+                            <div><span style="background:#4f9fff;"></span> Офис 20%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Devices table -->
+                <div class="devices-section">
+                    <div class="section-header">
+                        <h3>Подключённое оборудование (IoT-шлюзы)</h3>
+                        <span style="color:#008b8b;"><i class="fas fa-sync-alt"></i> обновлено 2 мин назад</span>
+                    </div>
+                    <div class="device-row device-header">
+                        <div>Название</div><div>Объект</div><div>Потребление</div><div>Статус</div><div></div>
+                    </div>
+                    <div class="device-row">
+                        <div>Шлюз №3 (цех сборки)</div><div>Завод «СтройИнвест»</div><div>12,4 кВт</div><div><span class="device-status">Online</span></div><div><i class="fas fa-chart-line" style="color:#3388cc;"></i></div>
+                    </div>
+                    <div class="device-row">
+                        <div>Датчик освещения Юг</div><div>Адм. корпус</div><div>4,2 кВт</div><div><span class="device-status">Online</span></div><div><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="device-row">
+                        <div>Пресс-станок #7</div><div>Цех металла</div><div>33,1 кВт</div><div><span class="device-status warning-status">Перегрузка</span></div><div><i class="fas fa-exclamation-triangle" style="color:#d97706;"></i></div>
+                    </div>
+                    <div class="device-row">
+                        <div>Кондиционеры кровля</div><div>Офис</div><div>8,8 кВт</div><div><span class="device-status">Online</span></div><div><i class="fas fa-chart-line"></i></div>
+                    </div>
+                </div>
+
+                <!-- AI Чат-бот -->
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI-ассистент ENERGY.AI</h3>
+                        <span style="font-size: 12px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 40px;">нейросеть активна</span>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                Здравствуйте! Я AI-помощник. Могу проанализировать ваше энергопотребление или ответить на вопросы. Например, спросите: "Как сэкономить?" или "Где перерасход?"
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="userInput" placeholder="Задайте вопрос нейросети..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                        <button id="sendBtn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <!-- Блок договора -->
+                <hr>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div><i class="fas fa-file-pdf" style="color:#d14d42; font-size:20px;"></i> <strong>Договор №Д-26/02</strong> — готов к подписанию</div>
+                    <div class="demo-contract-btn">
+                        <div class="btn" onclick="alert('Договор подписан ✅ (прототип)')"><i class="fas fa-pen-fancy"></i> Подписать договор</div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    *Прототип платформы ENERGY.AI JUNIOR — демонстрация интерфейса с AI-чатом
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // База ответов нейросети (имитация)
+        const botResponses = {
+            'привет': 'Здравствуйте! Чем могу помочь?',
+            'здравствуйте': 'Добрый день! Анализирую ваши данные...',
+            'как сэкономить': 'Я проанализировал ваше потребление. Рекомендую обратить внимание на пресс-станок #7 — там перегрузка. Оптимизация его работы может сэкономить до 12% в месяц.',
+            'экономия': 'С начала года вы сэкономили 18 420 ₽. Основной вклад — оптимизация освещения в цехе сборки.',
+            'где перерасход': 'Основной перерасход на пресс-станке #7 (цех металла). Также выше нормы потребление кондиционеров в офисе в нерабочее время.',
+            'сколько потребление': 'Сегодня: 1 284 кВт·ч. Прогноз на месяц: 34 290 кВт·ч.',
+            'аналитика': 'Сейчас пиковая нагрузка с 12:00 до 16:00. Советую сместить работу энергоёмкого оборудования на утро.',
+            'спасибо': 'Всегда рад помочь! Обращайтесь.',
+            'по умолчанию': 'Интересный вопрос. Дайте мне секунду, анализирую данные вашего объекта... По моим расчётам, оптимальное решение — настроить график работы оборудования в ночное время. Хотите, покажу детали?'
+        };
+
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // Добавляем сообщение пользователя
+            addMessage(message, 'user');
+            userInput.value = '';
+
+            // Показываем индикатор печатания
+            showTypingIndicator();
+
+            // Отключаем кнопку на время "ответа"
+            sendBtn.disabled = true;
+            userInput.disabled = true;
+
+            // Имитируем ответ нейросети через 1-2 секунды
+            setTimeout(() => {
+                // Убираем индикатор печатания
+                hideTypingIndicator();
+
+                // Генерируем ответ
+                const botReply = generateBotResponse(message.toLowerCase());
+                addMessage(botReply, 'bot');
+
+                // Включаем кнопку обратно
+                sendBtn.disabled = false;
+                userInput.disabled = false;
+                userInput.focus();
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            avatarDiv.innerHTML = sender === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+
+            // Скроллим вниз
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="typing-indicator"><span></span><span></span><span></span></div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function generateBotResponse(userMsg) {
+            // Простая логика подбора ответа по ключевым словам
+            if (userMsg.includes('привет') || userMsg.includes('здравствуй')) {
+                return botResponses['привет'];
+            }
+            if (userMsg.includes('экономи') || userMsg.includes('сэкономить')) {
+                return botResponses['как сэкономить'];
+            }
+            if (userMsg.includes('перерасход') || userMsg.includes('много')) {
+                return botResponses['где перерасход'];
+            }
+            if (userMsg.includes('потребление') || userMsg.includes('квт') || userMsg.includes('сколько')) {
+                return botResponses['сколько потребление'];
+            }
+            if (userMsg.includes('аналитик') || userMsg.includes('график')) {
+                return botResponses['аналитика'];
+            }
+            if (userMsg.includes('спасибо') || userMsg.includes('благодарю')) {
+                return botResponses['спасибо'];
+            }
+            return botResponses['по умолчанию'];
+        }
+
+        // Разрешаем отправку по Enter
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
